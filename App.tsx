@@ -1,45 +1,49 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { ScrollView, StatusBar } from 'react-native';
+import HeaderBanner from './src/components/HeaderBanner';
+// import PromoBanner from './src/Manager/components/PromoSection';
+// import OfferCard from '';
+import OfferBanner from './src/components/OfferBanner';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BannerCarousel from './src/components/BannerCarousel';
+import MenuList from './src/components/MenuList/index';
+import SearchBar from './src/components/Searchnar';
+import CategorySection from './src/components/CategorySection';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+const App = () => {
+  const [search, setSearch] = useState('');
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
+            <StatusBar backgroundColor="#fff" barStyle="dark-content" />
+      
+      <HeaderBanner />
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <BannerCarousel />
+        <OfferBanner />
+        <SearchBar
+          value={search}
+          onChangeText={setSearch}
+          onSearch={() => console.log('Searching:', search)}
+        />
+              <CategorySection />
+
+        {/* <SearchBar /> */}
+        <MenuList />
+
+        {/* If needed in future */}
+        {/* <CategoryTabs /> */}
+
+        {/* <FilterChips /> */}
+        {/* <CategorySection /> */}
+      </ScrollView>
+
+      {/* <BottomTab /> */}
+    </SafeAreaView>
+  );
+
+};
 
 export default App;
